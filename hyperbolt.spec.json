@@ -1,0 +1,215 @@
+{
+  "project": "Hyperbolt — Premium Digital Agency",
+  "version": "1.0.0",
+  "canvas": { "hero": "1440x760", "breakpoints": [1440, 1024, 768, 480] },
+  "aesthetic": ["3d-liquid-chrome-gold", "glassmorphism", "selective-skeuomorphism"],
+  "tokens": {
+    "color": {
+      "bg": "#000000",
+      "vignette": "radial-gradient(circle at 62% 42%, rgba(255,255,255,0.02), transparent 70%)",
+      "accentGradient": "linear-gradient(135deg,#D6A24A 0%,#F7D785 55%,#B08A3A 100%)",
+      "accentGold": "#D6A24A",
+      "accentGoldLight": "#F7D785",
+      "accentGoldDark": "#B08A3A",
+      "accentGlow": "rgba(247,215,133,0.35)",
+      "glassBg": "rgba(255,255,255,0.04)",
+      "glassBgStrong": "rgba(255,255,255,0.06)",
+      "glassBorder": "rgba(255,255,255,0.06)",
+      "glassBorderHi": "rgba(255,255,255,0.16)",
+      "text": "rgba(230,230,230,0.90)",
+      "textDim": "rgba(230,230,230,0.60)",
+      "textHeadline": "rgba(255,255,255,0.98)"
+    },
+    "shape": {
+      "radius": "12px",
+      "radiusPill": "40px",
+      "glassBlur": "14px",
+      "shadowCard": "0 18px 40px rgba(0,0,0,0.50)",
+      "shadowLift": "0 28px 60px rgba(0,0,0,0.55)",
+      "bevelTop": "inset 0 1px 0 rgba(255,255,255,0.10)",
+      "bevelBottom": "inset 0 -1px 0 rgba(0,0,0,0.35)",
+      "innerPress": "inset 0 2px 6px rgba(0,0,0,0.45)"
+    },
+    "motion": {
+      "ease": "cubic-bezier(.22,.9,.3,1)",
+      "durFast": "200ms",
+      "durMid": "400ms",
+      "durSlow": "600ms",
+      "stagger": "80ms",
+      "staggerRange": "40-90ms"
+    },
+    "type": {
+      "fontBody": "Inter",
+      "fontHead": "Playfair Display",
+      "headlineWeight": 300,
+      "headlineTracking": "0.24em",
+      "scale": {
+        "heroHeadline": { "px": [96, 64, 40], "family": "Playfair Display", "weight": 300, "tracking": "0.24em", "lineHeight": 0.95, "case": "upper" },
+        "sectionTitle": { "px": [48, 40, 30], "family": "Playfair Display", "weight": 300, "tracking": "0.20em", "lineHeight": 1.05, "case": "upper" },
+        "eyebrow": { "px": [13], "family": "Inter", "weight": 400, "tracking": "0.32em", "case": "upper", "color": "accentGold" },
+        "cardTitle": { "px": [20, 20, 18], "family": "Inter", "weight": 600 },
+        "body": { "px": [15, 15, 14], "family": "Inter", "weight": 300, "lineHeight": 1.7, "color": "text" },
+        "micro": { "px": [12], "family": "Inter", "weight": 500, "tracking": "0.14em", "case": "small-caps" },
+        "button": { "px": [12], "family": "Inter", "weight": 500, "tracking": "0.18em", "case": "upper" }
+      }
+    }
+  },
+  "grid": {
+    "1440": { "columns": 12, "contentMax": 1200, "sideMargin": 120, "gutter": 24 },
+    "1024": { "columns": 12, "contentMax": 928, "sideMargin": 48, "gutter": 24 },
+    "768":  { "columns": 8,  "contentMax": 688, "sideMargin": 40, "gutter": 20 },
+    "480":  { "columns": 4,  "contentMax": 400, "sideMargin": 20, "gutter": 16 }
+  },
+  "layerStack": ["background", "3d-object", "frosted-panels", "text", "logo-nav", "modals-lightbox"],
+  "accessibility": {
+    "minContrast": 4.5,
+    "maxBlurSmallText": "14px",
+    "reducedMotion": "disable parallax/morph/particles/streaks; 200ms opacity fades; static PNG",
+    "focusRing": "2px solid #F7D785 offset 3px",
+    "highContrastTokens": { "glassBg": "rgba(18,18,18,0.92)", "glassBorder": "rgba(255,255,255,0.28)", "text": "#FFFFFF", "glassBlur": "6px" },
+    "scrimWhenNeeded": "linear-gradient(90deg, rgba(0,0,0,.55), transparent)"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "name": "Hero",
+      "purpose": "Brand statement + showcase liquid-metal craft",
+      "layout": {
+        "desktop": "top-left logo+nav; headline left column; 3D object center-right overlapping headline; right rail tags + vertical hairline",
+        "tablet": "headline full-width; object below with right-bleed",
+        "mobile": "headline stacked; object behind at 40% opacity or below"
+      },
+      "content": {
+        "eyebrow": "HYPERBOLT DIGITAL AGENCY",
+        "headline": "A DIFFERENT CREATIVE APPROACH",
+        "sub": "We blend strategy, design, and technology to craft digital experiences that drive meaningful impact.",
+        "cta": ["VIEW OUR WORK", "START A PROJECT"],
+        "nav": ["WORK", "ABOUT", "SERVICES", "STUDIO", "CONTACT"],
+        "tags": ["DIGITAL PRODUCTS", "BRANDING", "WEB EXPERIENCES", "MOTION & 3D"]
+      },
+      "object3D": { "transform": "translateX(12%) rotateY(-8deg) scale(1.05)", "morphTargets": ["idle", "ripple"] },
+      "animations": [
+        { "name": "entrance", "type": "opacity+scale", "trigger": "load", "from": "0 / 0.98", "to": "1 / 1", "duration": "700ms", "easing": "ease", "delay": "120ms" },
+        { "name": "headline-lines", "type": "translateY+opacity", "trigger": "load", "from": "16px / 0", "to": "0 / 1", "duration": "500ms", "easing": "ease", "delay": "0/80/160ms" },
+        { "name": "parallax", "type": "translate", "trigger": "pointermove", "value": "±18px X / ±12px Y", "smoothing": "80ms", "loop": "rAF" },
+        { "name": "hover-ripple", "type": "morph+gloss", "trigger": "hover", "value": "influence 0->1, roughness .2->.12, saturation +10%", "duration": "200ms", "easing": "power2.out" },
+        { "name": "breathing", "type": "morph", "trigger": "idle", "value": "influence sine ±0.5", "duration": "~3300ms", "loop": true }
+      ],
+      "assets": ["hyperbolt-monogram.svg", "hyperbolt-monogram@1x.png(48)", "hyperbolt-monogram@2x.png(96)", "hero-object.glb", "hero-object@1x.png(1200x800)", "hero-object@2x.png(2400x1600)", "hero-object-normal.png(2048)", "hero-object-roughness.png(2048)"],
+      "notes": "Live WebGL matches index.html raymarched shader; PNG is fallback. Parallax/morph gated by reduced-motion. CTA = beveled ghost."
+    },
+    {
+      "id": "services",
+      "name": "Services",
+      "purpose": "Communicate capabilities; first glass surfaces",
+      "layout": { "desktop": "3 equal cols, gap 24, min-h 260", "tablet": "2 cols", "mobile": "1 col stacked" },
+      "card": { "backdropFilter": "blur(14px)", "background": "rgba(255,255,255,0.04)", "border": "1px solid rgba(255,255,255,0.06)", "radius": "12px", "pad": 28 },
+      "content": [
+        { "title": "Digital Products", "desc": "End-to-end product design and engineering, from research and prototypes to shipped, scalable interfaces people love to use.", "chip": "chip-droplet" },
+        { "title": "Branding & Identity", "desc": "Distinct visual systems, logotypes, and guidelines that make ambitious brands impossible to ignore.", "chip": "chip-ribbon" },
+        { "title": "Web Experiences", "desc": "High-craft marketing sites and interactive stories built for speed, motion, and measurable conversion.", "chip": "chip-sphere" },
+        { "title": "Motion & 3D", "desc": "Real-time WebGL, shader work, and cinematic motion that give digital products a physical, tactile presence.", "chip": "chip-droplet" }
+      ],
+      "skeuomorphic": { "innerShadow": "inset 0 1px 0 rgba(255,255,255,.08), inset 0 -1px 0 rgba(0,0,0,.35)", "pressed": "translateY(2px) + reduced shadow" },
+      "animations": [
+        { "name": "reveal", "type": "opacity+translateY", "trigger": "scroll", "from": "0 / 16px", "to": "1 / 0", "duration": "500ms", "easing": "ease", "stagger": "80ms" },
+        { "name": "hover-lift", "type": "translateY+border", "trigger": "hover", "value": "-8px, border->glassBorderHi", "duration": "200ms", "easing": "ease" },
+        { "name": "chip-rotate", "type": "rotateY", "trigger": "hover", "value": "12deg", "duration": "300ms", "easing": "ease" },
+        { "name": "press", "type": "translateY", "trigger": "active", "value": "2px", "duration": "120ms", "easing": "ease" }
+      ],
+      "assets": ["chip-droplet.glb", "chip-droplet.png(256/512)", "chip-ribbon.glb", "chip-ribbon.png(256/512)", "chip-sphere.glb", "chip-sphere.png(256/512)"]
+    },
+    {
+      "id": "case-studies",
+      "name": "Case Studies",
+      "purpose": "Proof of work",
+      "layout": { "desktop": "alternating bands: A=text-left/grid-right, B inverted; 2x2 frames gap 20", "tablet": "text over 1-col grid", "mobile": "text then stacked images" },
+      "frames": { "style": "frosted, thin chrome gradient 1px ring, shadow 0 18px 40px rgba(0,0,0,.5)", "size": "560x360 @2x" },
+      "content": [
+        { "name": "AURUM", "desc": "Fintech rebrand & app", "tagline": "A gold-standard identity and a product to match." },
+        { "name": "LUMEN", "desc": "Real-time 3D product configurator" },
+        { "name": "VANTAGE", "desc": "Editorial platform & design system" }
+      ],
+      "cta": "SEE THE CASE STUDY",
+      "animations": [
+        { "name": "reveal", "type": "opacity+translateY", "trigger": "scroll", "from": "0 / 24px", "to": "1 / 0", "duration": "600ms", "easing": "ease", "stagger": "80ms" },
+        { "name": "tilt", "type": "rotateXY+scale", "trigger": "hover", "value": "<=8deg, scale 1.03", "duration": "300ms", "easing": "ease" },
+        { "name": "specular-streak", "type": "gradient-mask-sweep", "trigger": "hover", "duration": "600ms", "easing": "ease" },
+        { "name": "lightbox", "type": "backdrop+slide", "trigger": "click", "value": "rgba(0,0,0,.5)+blur10, gallery slide-up 24px", "duration": "400ms", "easing": "ease" }
+      ],
+      "assets": ["work/aurum-01.png(560x360@2x)", "work/lumen-01.png", "work/vantage-01.png"],
+      "notes": "Tilt from pointer position; reset on leave. Lightbox traps focus, Esc closes, reduced-motion=fade only."
+    },
+    {
+      "id": "about-method",
+      "name": "About / Method",
+      "purpose": "Explain process; tactile skeuomorphic controls",
+      "layout": { "desktop": "centered frosted card max 880 with 3D orbit timeline, 4 nodes on connecting line", "tablet": "narrower", "mobile": "vertical timeline" },
+      "steps": ["Discover", "Design", "Build", "Launch"],
+      "controls": { "dialKnob": { "size": 64, "background": "radial-gradient(circle at 35% 30%, #3a3a3a, #0c0c0c)", "boxShadow": "bevelTop, bevelBottom, 0 8px 20px rgba(0,0,0,.6)", "indicator": "2px gold tick", "step": "45deg" }, "toggle": "switch Process steps" },
+      "animations": [
+        { "name": "node-pulse", "type": "scale+glow", "trigger": "scroll", "value": "1->1.15->1", "duration": "400ms", "easing": "ease" },
+        { "name": "line-draw", "type": "stroke-dashoffset", "trigger": "scroll", "value": "L->0", "duration": "600ms", "easing": "ease" },
+        { "name": "toggle-change", "type": "crossfade+rotate", "trigger": "toggle", "value": "copy crossfade + knob 45deg", "duration": "300ms", "easing": "ease" },
+        { "name": "orbit", "type": "rotate", "trigger": "idle", "value": "360deg", "duration": "24000ms", "loop": true, "easing": "linear" }
+      ],
+      "assets": ["orbit-dot.png(64)", "timeline-line.svg", "knob-metal.png(128)"]
+    },
+    {
+      "id": "team-contact",
+      "name": "Team / Contact",
+      "purpose": "Humanize studio; drive contact",
+      "layout": { "desktop": "row of 3-4 badges + Contact CTA", "tablet": "2 per row", "mobile": "1 per row" },
+      "badge": { "photo": 96, "rim": "chrome gradient 2px ring", "name": "16px medium", "role": "12px small-caps gold" },
+      "modal": { "field": { "background": "rgba(255,255,255,.03)", "boxShadow": "inset 0 2px 6px rgba(0,0,0,.45)", "border": "glassBorder", "floatingLabel": "translateY(-18px) scale(.82) color gold" }, "submit": "beveled solid-gold button" },
+      "content": { "roles": ["Creative Director", "Head of Engineering", "3D Lead", "Strategy Lead"], "cta": ["START A PROJECT", "BOOK AN INTRO CALL"] },
+      "animations": [
+        { "name": "reveal", "type": "opacity+translateY", "trigger": "scroll", "from": "0 / 16px", "to": "1 / 0", "duration": "500ms", "easing": "ease", "stagger": "60ms" },
+        { "name": "badge-raise", "type": "translateY+glow", "trigger": "hover", "value": "-6px, glow 10-18px accentGlow", "duration": "200ms", "easing": "ease" },
+        { "name": "modal-open", "type": "scale+fade+backdrop", "trigger": "click", "value": "0.96->1, o0->1, blur 0->10px", "duration": "400ms", "easing": "ease" },
+        { "name": "label-float", "type": "translateY+scale", "trigger": "focus", "value": "0->-18px, 1->.82", "duration": "200ms", "easing": "ease" }
+      ],
+      "assets": ["team/*.jpg(192)", "avatar-rim.svg"]
+    },
+    {
+      "id": "footer",
+      "name": "Footer",
+      "purpose": "Close; navigation + social",
+      "layout": { "desktop": "full-width frosted bar: monogram left, link columns center, social right", "tablet": "2 rows", "mobile": "stacked centered" },
+      "bar": { "backdropFilter": "blur(12px)", "background": "rgba(255,255,255,.03)", "topHairline": "1px rgba(255,255,255,.06)" },
+      "social": { "style": "28px polished-metal badges, radial metal gradient + bevel", "hover": "sparkle conic highlight 500ms", "items": ["X", "Instagram", "Dribbble", "LinkedIn"] },
+      "ambient": { "particles": "1-2 drifting, opacity 0.04-0.08, blur 6px, loop 18s, off on reduced-motion" },
+      "content": { "tagline": "Let's build something with weight.", "copyright": "© 2026 Hyperbolt", "links": ["Work", "Services", "Studio", "Contact"] },
+      "animations": [
+        { "name": "reveal", "type": "opacity+translateY", "trigger": "scroll", "value": "o0->1, y12->0", "duration": "400ms", "easing": "ease" },
+        { "name": "sparkle", "type": "conic-highlight-sweep", "trigger": "hover", "duration": "500ms", "easing": "ease" },
+        { "name": "particles", "type": "drift", "trigger": "idle", "duration": "18000ms", "loop": true, "easing": "linear" }
+      ]
+    }
+  ],
+  "implementation": {
+    "3d": "GLTF with morph targets (idle/ripple breathing+hover), normal+roughness maps for specular control. Fallback: baked PNG + CSS shimmer for non-WebGL.",
+    "js": "requestAnimationFrame for parallax + inertial smoothing; IntersectionObserver for staggered reveals; respect prefers-reduced-motion.",
+    "cssVars": {
+      "--bg": "#000000",
+      "--glass-bg": "rgba(255,255,255,0.04)",
+      "--glass-border": "rgba(255,255,255,0.06)",
+      "--accent-gradient": "linear-gradient(135deg,#D6A24A,#F7D785,#B08A3A)",
+      "--motion-ease": "cubic-bezier(.22,.9,.3,1)"
+    },
+    "fallbacks": {
+      "noWebGL": "swap canvas for baked PNG + slow CSS brightness shimmer",
+      "noBackdropFilter": "solid rgba(20,20,20,.85) panels"
+    }
+  },
+  "assets": [
+    { "id": "logo", "formats": ["svg", "png"], "sizes": [48, 96], "note": "liquid-metal monogram" },
+    { "id": "hero-object", "formats": ["glb", "png"], "sizes": ["1200x800@1x", "2400x1600@2x"], "maps": ["normal", "roughness"], "note": "morph targets idle/ripple" },
+    { "id": "chips", "formats": ["glb", "png"], "sizes": ["256@1x", "512@2x"], "count": 3, "note": "droplet/ribbon/sphere" },
+    { "id": "orbit-knob", "formats": ["png", "svg"], "sizes": [64, 128], "note": "orbit-dot, knob-metal, timeline-line" },
+    { "id": "case-mockups", "formats": ["png"], "sizes": ["560x360@2x"], "note": "with 3D overlays" },
+    { "id": "team", "formats": ["jpg"], "sizes": [192], "note": "circular crop @96" },
+    { "id": "ui-sprite", "formats": ["svg"], "note": "nav/social/arrows" },
+    { "id": "env-map", "formats": ["hdr"], "sizes": ["1k"], "note": "optional WebGL reflections" }
+  ]
+}
